@@ -1,0 +1,75 @@
+{
+  "name": "demo-service",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/nestjs/demo-service/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/nestjs/demo-service",
+        "main": "apps/nestjs/demo-service/src/main.ts",
+        "tsConfig": "apps/nestjs/demo-service/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/nestjs/demo-service/src/assets",
+            "output": "assets"
+          }
+        ]
+      },
+      "configurations": {
+        "development": {},
+        "production": {}
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "demo-service:build",
+        "runBuildTargetDependencies": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "demo-service:build:development"
+        },
+        "production": {
+          "buildTarget": "demo-service:build:production"
+        }
+      }
+    },
+    "test": {
+      "options": {
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "options": {
+        "lintFilePatterns": ["apps/nestjs/demo-service/**/*.ts"]
+      }
+    },
+    "format": {
+      "executor": "nx:run-commands",
+      "defaultConfiguration": "write",
+      "options": {
+        "command": "prettier --write \"src/**/*.ts\"",
+        "cwd": "apps/nestjs/demo-service"
+      },
+      "configurations": {
+        "write": {
+          "command": "prettier --write \"src/**/*.ts\""
+        },
+        "check": {
+          "command": "prettier --check \"src/**/*.ts\""
+        }
+      }
+    }
+  }
+}
